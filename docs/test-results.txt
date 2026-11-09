@@ -1,0 +1,55 @@
+
+> french-learning-hub-pwa@2.1.0 test
+> node --test tests/*.test.mjs
+
+✔ history coverage and full source evidence survive import (9.099542ms)
+✔ legacy backup and repeated import are lossless/idempotent (29.179875ms)
+✔ malformed import, broken references and prototype keys are rejected (2.843708ms)
+✔ SRS lapse, growth, bounds and favorites (0.092584ms)
+✔ canonical keys retain accents and handle articles, punctuation and Unicode (0.15925ms)
+✔ exactly 15 globally fresh terms; lemma and alias collisions rejected (0.297334ms)
+✔ Shanghai boundary, weekly schedule and package compatibility (24.28975ms)
+✔ OpenAI REST structured output parsed; incomplete and refusal rejected (7.7475ms)
+✔ generator is idempotent, retries duplicate candidate and records failure (1.333083ms)
+✔ local PWA assets, secrets isolation and security headers (33.39725ms)
+✔ generation endpoint authentication, origin, body limits and injected job (8.487292ms)
+✔ database failure is visible, not passed off as successful sync (0.893166ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.46825
+
+> french-learning-hub-pwa@2.1.0 test:db
+> node --test tests/database.integration.mjs
+
+▶ PostgreSQL schema: deduplication, leases, atomic commits, permissions and source versions
+  ✔ fresh database rejects generation before seed (4.585542ms)
+  ✔ history import is complete and idempotent (191.686291ms)
+  ✔ SQL normalization matches runtime on all history aliases (295.804209ms)
+  ✔ anonymous callers cannot read or mutate private tables or RPCs (1.745166ms)
+  ✔ lease blocks second owner and wrong owner cannot publish (2.373708ms)
+  ✔ a recovered historical date is never generated again (0.2965ms)
+  ✔ 15+1 invariant, duplicates roll back entire lesson (4.696667ms)
+  ✔ alias collision is rejected even with a different lemma (0.937916ms)
+  ✔ complete publication assigns day and replay is a no-op (11.742417ms)
+  ✔ service role has explicit access (0.958875ms)
+  ✔ expired and failed leases can be reclaimed (1.287792ms)
+  ✔ two devices sync through the private API without stale overwrite (8.318667ms)
+✔ PostgreSQL schema: deduplication, leases, atomic commits, permissions and source versions (526.902459ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1061.999084
+
+> french-learning-hub-pwa@2.1.0 build
+> node scripts/build.mjs
+
+Built PWA: 38 lessons, 531 words, 36 grammar topics

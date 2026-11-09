@@ -1,0 +1,1 @@
+export const candidate=()=>({theme:'TEST FIXTURE — never published',level:'B1',grammar:{title:'Test grammar concept',zh:'测试语法',summary:'测试摘要',content:'测试规则与例句。'},words:Array.from({length:15},(_,i)=>({term:`le test-vocab-${i}`,lemma:`test-vocab-${i}`,pos:'n.m.',meaning:'测试词',example:'Ceci est un test.',translation:'这是测试。',aliases:[]}))});

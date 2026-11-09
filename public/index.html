@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#174bce"><meta name="description" content="你的法语学习档案：词汇、语法、发音与间隔复习。">
+ <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+ <link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+ <link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./styles.css">
+ <title>French Learning Hub · 法语学习</title>
+</head>
+<body>
+ <a class="skip" href="#main">跳到学习内容</a>
+ <aside class="sidebar">
+  <a class="brand" href="#today"><span class="brand-icon" aria-hidden="true">f.</span><span>French<br><strong>Learning Hub</strong></span></a>
+  <p class="nav-caption">MON CARNET · 我的学习册</p>
+  <nav aria-label="主要导航">
+   <a href="#today" data-view="today"><span aria-hidden="true">◷</span> 学习首页</a>
+   <a href="#words" data-view="words"><span aria-hidden="true">Aa</span> 词汇库</a>
+   <a href="#grammar" data-view="grammar"><span aria-hidden="true">≡</span> 语法笔记</a>
+   <a href="#review" data-view="review"><span aria-hidden="true">↻</span> 间隔复习</a>
+   <a href="#favorites" data-view="favorites"><span aria-hidden="true">☆</span> 我的收藏</a>
+   <a href="#settings" data-view="settings"><span aria-hidden="true">⚙</span> 数据与设置</a>
+  </nav>
+  <div class="sidebar-note"><span class="blue-dot"></span> 一点一滴，学会表达。<small>Un peu, chaque jour.</small></div>
+ </aside>
+ <div class="shell">
+  <header class="topbar"><span>FRANÇAIS <span class="muted">/ 中文学习笔记</span></span><span id="connection" role="status">正在打开课库…</span></header>
+  <div id="warning" class="warning" role="alert" hidden></div>
+  <main id="main" tabindex="-1"><p class="loading">正在打开你的法语学习册…</p></main>
+  <footer>FRENCH LEARNING HUB <span>把学过的，变成会用的。</span></footer>
+ </div>
+ <div id="toast" role="status" aria-live="polite" hidden></div>
+ <script src="./bootstrap.js" defer></script>
+</body>
+</html>

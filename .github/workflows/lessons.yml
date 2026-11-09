@@ -1,0 +1,36 @@
+name: French lessons
+on:
+  schedule:
+    # 00:00 UTC = 08:00 Asia/Shanghai (no daylight-saving changes).
+    - cron: '0 0 * * 2,4,6'
+  workflow_dispatch:
+    inputs:
+      lesson_date:
+        description: 'Optional missed Tue/Thu/Sat date YYYY-MM-DD, Asia/Shanghai'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: french-lesson-generation
+  cancel-in-progress: false
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Generate and atomically publish lesson
+        run: node scripts/generate.mjs
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          LESSON_DATE: ${{ inputs.lesson_date }}
